@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sft - Haritha C Dharmasiri</title>
+    <style>
+        :root {
+            --primary-blue: #00a2ff;
+            --dark-bg: #0b0f19;
+            --card-bg: #161e2d;
+            --text-light: #e2e8f0;
+            --gold: #ffc107;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            height: 400px;
+            background: linear-gradient(to bottom, rgba(11, 15, 25, 0.7), rgba(11, 15, 25, 1)), url('pic/banner_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .hero-text h1 { font-size: 4rem; color: var(--primary-blue); margin: 0; text-shadow: 0 0 20px rgba(0,162,255,0.5); }
+        .logo-box img { max-width: 200px; filter: drop-shadow(0 0 15px var(--primary-blue)); }
+
+        .container { max-width: 1200px; margin: auto; padding: 20px; }
+
+        /* Dropdown Style */
+        .syllabus-nav { text-align: center; margin: -50px 0 50px 0; }
+        select {
+            padding: 15px; width: 90%; max-width: 500px;
+            background: var(--card-bg); color: var(--gold);
+            border: 2px solid var(--primary-blue); border-radius: 10px; font-weight: bold;
+        }
+
+        h2 { color: var(--gold); border-left: 5px solid var(--primary-blue); padding-left: 15px; margin-top: 60px; }
+
+        /* Grid & Show/Hide Logic */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* මුලින්ම කාඩ් 2ක් පමණක් පෙන්වීමට */
+        .section-content .card:nth-child(n+3) { display: none; }
+        .section-content.expanded .card { display: block !important; }
+
+        .card {
+            background: var(--card-bg); border-radius: 15px; padding: 20px;
+            border: 1px solid #2d3748; transition: 0.3s; text-align: center;
+        }
+        .card:hover { border-color: var(--primary-blue); transform: translateY(-5px); }
+
+        .preview-box { width: 100%; height: 200px; background: #fff; border-radius: 8px; margin-bottom: 10px; border:none; }
+        .img-item { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+        
+        .btn-buy { 
+            background: var(--gold); color: #000; padding: 10px; 
+            text-decoration: none; border-radius: 8px; display: block; font-weight: bold; margin-top: 10px;
+        }
+
+        .see-more-btn {
+            display: block; width: 180px; margin: 25px auto; padding: 10px;
+            background: transparent; color: var(--primary-blue); border: 2px solid var(--primary-blue);
+            border-radius: 25px; cursor: pointer; font-weight: bold; text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: #05070a; padding: 60px 20px; border-top: 1px solid #1e293b; text-align: center;
+        }
+        .social-icons a { color: white; margin: 0 15px; text-decoration: none; font-size: 1.2rem; }
+        .social-icons a:hover { color: var(--primary-blue); }
+
+        .author-info {
+            display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;
+        }
+        .author-img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div class="hero-banner">
+        <div class="hero-text">
+            <h1>SMART SFT</h1>
+            <p>විද්‍යාව හා තාක්ෂණවේදය | හරිත සී. ධර්මසිරි</p>
+        </div>
+        <div class="logo-box">
+            <img src="pic/logo.jpg" alt="Logo">
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="syllabus-nav">
+            <select onchange="location = this.value;">
+                <option>සියලුම නිපුණතා (1-25) මෙතැනින් තෝරන්න...</option>
+                <option value="#n1">01. වර්ගඵලය හා පරිමාව</option>
+                <option value="#n2">02. මිනුම් ඒකක හා උපකරණ</option>
+                <option value="#n3">03. පයිතගරස් සම්බන්ධතාවය</option>
+                <option value="#n4">04. සෛලීය සංවිධානය</option>
+                <option value="#n5">05. බලය හා ආවරණ</option>
+                <option>...</option>
+                <option value="#n25">25. තාක්ෂණික දියුණුව හා පරිසරය</option>
+            </select>
+        </div>
+
+        <section>
+            <h2>📚 පාඩම් සටහන් (Notes)</h2>
+            <div class="grid section-content" id="notes-grid">
+                <div class="card" id="n1"><h3>01. වර්ගඵලය හා පරිමාව</h3><iframe src="doc/n1.pdf#page=1" class="preview-box"></iframe><a href="BUY_LINK" class="btn-buy">Buy PDF</a></div>
+                <div class="card" id="n2"><h3>02. මිනුම් ඒකක</h3><iframe src="doc/n2.pdf#page=1" class="preview-box"></iframe><a href="BUY_LINK" class="btn-buy">Buy PDF</a></div>
+                <div class="card"><h3>03. පයිතගරස්</h3><iframe src="doc/n3.pdf#page=1" class="preview-box"></iframe><a href="BUY_LINK" class="btn-buy">Buy PDF</a></div>
+                <div class="card"><h3>04. සෛලීය සංවිධානය</h3><iframe src="doc/n4.pdf#page=1" class="preview-box"></iframe><a href="BUY_LINK" class="btn-buy">Buy PDF</a></div>
+            </div>
+            <button class="see-more-btn" onclick="toggleSection('notes-grid')">See More</button>
+        </section>
+
+        <section>
+            <h2>📝 ප්‍රශ්න පත්‍ර (Papers)</h2>
+            <div class="grid section-content" id="paper-grid">
+                <div class="card"><h3>වාර පරීක්ෂණ 01</h3><img src="pic/p1.jpg" class="img-item"><a href="BUY_LINK" class="btn-buy">Buy Paper</a></div>
+                <div class="card"><h3>වාර පරීක්ෂණ 02</h3><img src="pic/p2.jpg" class="img-item"><a href="BUY_LINK" class="btn-buy">Buy Paper</a></div>
+                <div class="card"><h3>Past Papers 01</h3><img src="pic/p3.jpg" class="img-item"><a href="BUY_LINK" class="btn-buy">Buy Paper</a></div>
+                <div class="card"><h3>Past Papers 02</h3><img src="pic/p4.jpg" class="img-item"><a href="BUY_LINK" class="btn-buy">Buy Paper</a></div>
+            </div>
+            <button class="see-more-btn" onclick="toggleSection('paper-grid')">See More</button>
+        </section>
+
+        <section>
+            <h2>🖼️ රූප සටහන් (Gallery)</h2>
+            <div class="grid section-content" id="img-grid">
+                <div class="card"><img src="pic/img1.jpg" class="img-item"></div>
+                <div class="card"><img src="pic/img2.jpg" class="img-item"></div>
+                <div class="card"><img src="pic/img3.jpg" class="img-item"></div>
+                <div class="card"><img src="pic/img4.jpg" class="img-item"></div>
+            </div>
+            <button class="see-more-btn" onclick="toggleSection('img-grid')">See More</button>
+        </section>
+
+        <section>
+            <h2>🎥 වීඩියෝ (YouTube)</h2>
+            <div class="grid section-content" id="vid-grid">
+                <div class="card"><iframe src="https://www.youtube.com/embed/VIDEO1" class="preview-box"></iframe></div>
+                <div class="card"><iframe src="https://www.youtube.com/embed/VIDEO2" class="preview-box"></iframe></div>
+                <div class="card"><iframe src="https://www.youtube.com/embed/VIDEO3" class="preview-box"></iframe></div>
+                <div class="card"><iframe src="https://www.youtube.com/embed/VIDEO4" class="preview-box"></iframe></div>
+            </div>
+            <button class="see-more-btn" onclick="toggleSection('vid-grid')">See More</button>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#">Facebook</a> | <a href="#">YouTube</a> | <a href="#">WhatsApp</a>
+        </div>
+        <div class="author-info">
+            <img src="pic/picture01.jpg" alt="Author" class="author-img">
+            <div style="text-align: left;">
+                <h3 style="color: var(--gold); margin:0;">Haritha C Dharmasiri</h3>
+                <p>Government School SFT Teacher<br>WUSL NMST | SLTS 3-I<br>📞 0785816755</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSection(id) {
+            document.getElementById(id).classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
